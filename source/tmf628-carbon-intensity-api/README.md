@@ -357,7 +357,7 @@ The service will start on port 8628 (configurable via environment variable `PORT
 ### Build automation and versioning
 
 The build and release process for docker images is described here:
-[/docs/developer/work-with-dockerimages.md](../../../docs/developer/work-with-dockerimages.md)
+[/docs/developer/work-with-dockerimages.md](https://github.com/tmforum-oda/oda-canvas/blob/main/docs/developer/work-with-dockerimages.md)
 
 
 ### Kubernetes Deployment
@@ -365,10 +365,10 @@ The build and release process for docker images is described here:
 Deploy using the provided Helm chart:
 
 ```bash
-helm install carbon-intensity-service ../../../charts/carbon-intensity-service
+helm install carbon-intensity-service ../../charts/carbon-intensity-service
 ```
 
-See the [carbon-intensity-service Helm chart](../../../charts/carbon-intensity-service/README.md) for configuration options.
+See the [carbon-intensity-service Helm chart](../../charts/carbon-intensity-service/README.md) for configuration options.
 
 
 ### Data Management Strategies
@@ -421,6 +421,6 @@ info: Filtered by region us-central1-c: 48 measurements
 
 ## Related Resources
 
-- **Helm Chart**: [charts/carbon-intensity-service](../../../charts/carbon-intensity-service/)
-- **Carbon Management Operator**: [charts/carbon-management-operator](../../../charts/carbon-management-operator/)
-- **TMF628 Specification**: [TMF Forum Performance Management API](../TMF628_Performance_Management/api/TMF628-Performance-v5.0.0.oas.yaml)
+- **Helm Chart**: [charts/carbon-intensity-service](../../charts/carbon-intensity-service/)
+- **Carbon Management Operator**: [charts/carbon-management-operator](../../charts/carbon-management-operator/)
+- **TMF628 Specification**: [TMF Forum Performance Management API](./api/TMF628-Performance-v5.0.0.oas.yaml)

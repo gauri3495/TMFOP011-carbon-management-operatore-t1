@@ -10,7 +10,7 @@ See the video below:
 
 At present, there is one implementation:
 
-* [Carbon Management Operator](./carbon-management/README.md): a Kubernetes operator that integrates with KEDA to provide carbon-aware autoscaling, based on carbon intensity data from the TMF628 Performance Management API.
+* [Carbon Management Operator](./source/carbon-management/README.md): a Kubernetes operator that integrates with KEDA to provide carbon-aware autoscaling, based on carbon intensity data from the TMF628 Performance Management API.
 
 ## At a glance
 
@@ -21,10 +21,10 @@ At present, there is one implementation:
 | Which workloads | Deployments labelled `carbon-aware: enabled`, selected by the resource's `deploymentSelector` |
 | What it creates | A KEDA `ScaledObject` for each selected deployment, with a carbon-adjusted `maxReplicaCount` |
 | Reconcile | Every 5 minutes |
-| Carbon data | The [TMF628 Performance Management carbon intensity service](../../tmf-services/TMF628_Performance_Management/README.md) |
-| Helm charts | [`carbon-management-operator`](../../../charts/carbon-management-operator/README.md) and [`carbon-intensity-service`](../../../charts/carbon-intensity-service/README.md) |
-| Prerequisites | KEDA, and Prometheus for the workload metric (for example the [observability stack](../../../charts/observability-stack/README.md)) |
-| Try it | The reproducible [carbon-aware scaling scenario](./carbon-management/carbon-aware-scaling-scenario.md) |
+| Carbon data | The [TMF628 Performance Management carbon intensity service](./source/tmf628-carbon-intensity-api/README.md) |
+| Helm charts | [`carbon-management-operator`](./charts/carbon-management-operator/README.md) and [`carbon-intensity-service`](./charts/carbon-intensity-service/README.md) |
+| Prerequisites | KEDA, and Prometheus for the workload metric (for example the [observability stack](https://github.com/tmforum-oda/oda-canvas/tree/main/charts/observability-stack)) |
+| Try it | The reproducible [carbon-aware scaling scenario](./source/carbon-management/carbon-aware-scaling-scenario.md) |
 
 ## Overview
 
@@ -110,9 +110,9 @@ Workloads can be scaled without modifying their code by creating a Kubernetes op
 
 **Inspiration**: [Azure Carbon-Aware KEDA Operator](https://github.com/Azure/carbon-aware-keda-operator)
 
-**Status**: *Implemented* - See [carbon-management](./carbon-management/README.md)
+**Status**: *Implemented* - See [carbon-management](./source/carbon-management/README.md)
 
-**Example**: in the [carbon-aware scaling scenario](./carbon-management/carbon-aware-scaling-scenario.md), the Product Order Capture and Validation component scales its order processor on the number of pending orders, a business metric read from Prometheus. The `CarbonManagement` resource sets these limits:
+**Example**: in the [carbon-aware scaling scenario](./source/carbon-management/carbon-aware-scaling-scenario.md), the Product Order Capture and Validation component scales its order processor on the number of pending orders, a business metric read from Prometheus. The `CarbonManagement` resource sets these limits:
 
 | Carbon intensity (gCO2eq/kWh) | Maximum replicas |
 |---|---|
