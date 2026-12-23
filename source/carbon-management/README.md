@@ -115,10 +115,10 @@ kubectl get pods -n keda
 
 ### 2. Observability Stack (Prometheus and Grafana)
 
-The operator and managed workloads require Prometheus for metrics collection. Deploy the ODA Canvas observability stack:
+The operator and managed workloads require Prometheus for metrics collection. Deploy the ODA Canvas observability stack from a clone of [oda-canvas](https://github.com/tmforum-oda/oda-canvas):
 
 ```bash
-# Deploy observability stack
+# Deploy observability stack (from a clone of oda-canvas)
 helm install observability charts/observability-stack -n monitoring --create-namespace
 ```
 
@@ -135,7 +135,7 @@ kubectl get svc -n monitoring
 # - observability-opentelemetry-collector (telemetry)
 ```
 
-For complete installation instructions, see [charts/observability-stack/README.md](../../../../charts/observability-stack/README.md).
+For complete installation instructions, see [charts/observability-stack/README.md](https://github.com/tmforum-oda/oda-canvas/blob/main/charts/observability-stack/README.md) in `oda-canvas`.
 
 ### 3. Carbon Intensity Service
 
@@ -170,7 +170,7 @@ kubectl get crd carbonmanagements.oda.tmforum.org
 Deploy the operator to the `canvas` namespace:
 
 ```bash
-cd ../../../../charts
+cd ../../charts
 helm install carbon-management-operator ./carbon-management-operator -n canvas --create-namespace
 ```
 
@@ -849,8 +849,8 @@ The operator executes a reconciliation loop every 5 minutes:
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/tmforum-oda/oda-canvas.git
-cd oda-canvas/source/operators/TMFOP011-Carbon-Management/carbon-management
+git clone https://github.com/tmforum-oda/TMFOP011-Carbon-Management.git
+cd TMFOP011-Carbon-Management/source/carbon-management
 ```
 
 2. Install Python dependencies:
@@ -924,7 +924,7 @@ kubectl get events -n components --sort-by='.lastTimestamp'
 ## Build automation and versioning
 
 The build and release process for docker images is described here:
-[/docs/developer/work-with-dockerimages.md](../../../../docs/developer/work-with-dockerimages.md)
+[/docs/developer/work-with-dockerimages.md](https://github.com/tmforum-oda/oda-canvas/blob/main/docs/developer/work-with-dockerimages.md)
 
 ## Cleanup
 
@@ -973,9 +973,9 @@ helm uninstall carbon-intensity-service -n canvas
 
 ## Related Documentation
 
-- **Helm Chart**: [charts/carbon-management-operator](../../../../charts/carbon-management-operator/README.md)
-- **Carbon Intensity Service**: [charts/carbon-intensity-service](../../../../charts/carbon-intensity-service/README.md)
-- **Observability Stack**: [charts/observability-stack/README.md](../../../../charts/observability-stack/README.md)
+- **Helm Chart**: [charts/carbon-management-operator](../../charts/carbon-management-operator/README.md)
+- **Carbon Intensity Service**: [charts/carbon-intensity-service](../../charts/carbon-intensity-service/README.md)
+- **Observability Stack**: [charts/observability-stack/README.md](https://github.com/tmforum-oda/oda-canvas/blob/main/charts/observability-stack/README.md) in `oda-canvas`
 - **KEDA Documentation**: https://keda.sh/docs/
-- **Canvas Design**: [Canvas-design.md](../../../../Canvas-design.md)
-- **Operators Overview**: [source/operators/README.md](../../README.md)
+- **Canvas Design**: [Canvas-design.md](https://github.com/tmforum-oda/oda-canvas/blob/main/Canvas-design.md) in `oda-canvas`
+- **Operators Overview**: [source/operators/README.md](https://github.com/tmforum-oda/oda-canvas/blob/main/source/operators/README.md) in `oda-canvas`
